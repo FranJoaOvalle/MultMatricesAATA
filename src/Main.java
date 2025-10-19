@@ -28,7 +28,7 @@ void main()
         llenarMatriz(matrizB, n);
         logger.print("Matriz B llenada.");
 
-        logger.print("Ejecutando algoritmos de multiplicacion...");
+        logger.print("Ejecutando algoritmos de multiplicación...");
 
         int[][] C1 = new int[n][n];
         timer.medirTiempo("Tradicional", () ->
@@ -36,11 +36,11 @@ void main()
 
         if (n <= 1024 || ejecutarSobreRango) {
             int[][] C2 = new int[n][n];
-            timer.medirTiempo("DR1 sin optimizar", () ->
+            timer.medirTiempo("DR1", () ->
                     Multiplicaciones.multiplicacionDR1(matrizA, matrizB, C2, n), logger);
 
             int[][] C3 = new int[n][n];
-            timer.medirTiempo("DR2 sin optimizar", () ->
+            timer.medirTiempo("DR2", () ->
                     Multiplicaciones.multiplicacionDR2(matrizA, matrizB, C3, n), logger);
 
             if (Arrays.deepEquals(C1, C2) && Arrays.deepEquals(C2, C3))
